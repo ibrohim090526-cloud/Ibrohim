@@ -347,6 +347,48 @@
             tasklarniKorsat(tasklar);
         }
 
+        function filterQil(tasklar){
+            let bajarilganlar = [];
+            let bajarilmaganlar = [];
+
+            for(let task of tasklar){
+                if(task.bajarilganmi){
+                    bajarilganlar.push(task);
+                }else{
+                    bajarilmaganlar.push(task);
+                }
+            }
+
+            let select = document.getElementById("note-type");
+
+            if(select.value  == "all"){
+                tasklarniKorsat(tasklar);
+            }else if(select.value == "complete"){
+                tasklarniKorsat(bajarilganlar)
+            }else{
+                tasklarniKorsat(bajarilmaganlar)
+            }
+        }
+
+        document.getElementById("note-type").addEventListener("change", function(){
+            filterQil(tasklar);
+        })
+
+        function taskniQidir(matn){
+            let qidirilyotganlarTasklar = [];
+            for(let task of tasklar){
+                if(task.nomi.toLowerCase().startsWith(matn.toLowerCase())){
+                    qidirilyotganlarTasklar.push(task);
+                }
+            }
+
+            tasklarniKorsat(qidirilyotganlarTasklar);
+        }
+
+        document.querySelector(".input-note").addEventListener("input", function(){
+            taskniQidir(document.querySelector(".input-note").value)
+        })
+
     </script>
 </body>
 </html>
